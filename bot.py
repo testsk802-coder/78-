@@ -4,14 +4,29 @@ from discord.ext import commands
 import os
 
 # ============================================
-# HIER DEINEN TOKEN EINTRAGEN (zum Testen)
+# TOKEN - HIER EINTRAGEN
 # ============================================
-TOKEN = "DEIN_BOT_TOKEN_HIER"  # ← Ersetze das mit deinem echten Token!
+# Option A: Direkt im Code (für Testing)
+TOKEN = "HIER_DEIN_TOKEN_EINTRAGEN"
 
-# ODER wenn du Railway Variables nutzt:
+# Option B: Aus Railway Variable (für Produktion)
 # TOKEN = os.getenv("TOKEN")
 
 # ============================================
+
+# Token prüfen
+if not TOKEN or TOKEN == "HIER_DEIN_TOKEN_EINTRAGEN":
+    print("❌ FEHLER: Bitte echten Bot-Token eintragen!")
+    print("   Gehe zu: https://discord.com/developers/applications")
+    print("   Dann: Bot → Token → Reset Token")
+    exit(1)
+
+# Token-Format prüfen
+if TOKEN.count(".") < 2:
+    print("❌ FEHLER: Token sieht nicht korrekt aus!")
+    print(f"   Dein Token hat {TOKEN.count('.')} Punkte (sollte 2 haben)")
+    print(f"   Token-Anfang: {TOKEN[:20]}...")
+    exit(1)
 
 TARGET_CHANNEL_ID = None
 
