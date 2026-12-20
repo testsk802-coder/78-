@@ -6,11 +6,7 @@ import os
 # ============================================
 # TOKEN - HIER EINTRAGEN
 # ============================================
-# Option A: Direkt im Code (für Testing)
-TOKEN = "MTU4NDI3MTczNDMwMTc5NDMzNw.GxO-bz.XWgAgQNOtIDYrYo6uUpH2USxklFaASdB8pSKRk"
-
-# Option B: Aus Railway Variable (für Produktion)
-# TOKEN = os.getenv("TOKEN")
+TOKEN = os.getenv("TOKEN")
 
 # ============================================
 
@@ -31,7 +27,6 @@ if TOKEN.count(".") < 2:
 TARGET_CHANNEL_ID = None
 
 intents = discord.Intents.default()
-intents.message_content = True
 
 bot = commands.Bot(command_prefix="!", intents=intents)
 
