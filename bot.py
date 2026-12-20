@@ -1,10 +1,10 @@
 import discord
 from discord import app_commands
+from discord.ext import commands
 import os
 
 TOKEN = os.getenv("TOKEN")
 
-# WICHTIG: Channel ID hier eintragen oder per /setkanal im Discord setzen
 TARGET_CHANNEL_ID = None
 
 intents = discord.Intents.default()
@@ -20,6 +20,22 @@ async def on_ready():
     except Exception as e:
         print(f"Fehler: {e}")
 
+@bot.tree.command(name="test", description="Test ob Bot funktioniert")
+async def test(interaction: discord.Interaction):
+    await interaction.response.send_message("✅ Bot funktioniert!")
+
+@bot.tree.command(name="status", description="Bot-Status anzeigen")
+async def status(interaction: discord.Interaction):
+    if TARGET_CHANNEL_ID:
+        channel = bot.get_channel(TARGET_CHANNEL_ID)
+        status_text = f"{channel.mention}" if channel else "Unbekannt"
+    else:
+        status_text = "Nicht gesetzt (nutze /setkanal)"
+    await interaction.response.send_message(
+        f"✅ Bot ist online\n📡 Zielkanal: {status_text}",
+        ephemeral=True
+    )
+
 @bot.tree.command(name="setkanal", description="Kanal für Standortnachrichten setzen")
 @app_commands.describe(kanal="Wähle den Kanal")
 async def setkanal(interaction: discord.Interaction, kanal: discord.TextChannel):
@@ -29,18 +45,5 @@ async def setkanal(interaction: discord.Interaction, kanal: discord.TextChannel)
         f"✅ Standortnachrichten werden in {kanal.mention} gesendet!",
         ephemeral=True
     )
-
-@bot.tree.command(name="status", description="Bot-Status anzeigen")
-async def status(interaction: discord.Interaction):
-    channel = bot.get_channel(TARGET_CHANNEL_ID) if TARGET_CHANNEL_ID else None
-    status_text = channel.mention if channel else "Nicht gesetzt"
-    await interaction.response.send_message(
-        f"✅ Bot online\n📡 Zielkanal: {status_text}",
-        ephemeral=True
-    )
-
-@bot.tree.command(name="test", description="Test ob Bot funktioniert")
-async def test(interaction: discord.Interaction):
-    await interaction.response.send_message("✅ Bot funktioniert!")
 
 bot.run(TOKEN)
