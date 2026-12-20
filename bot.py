@@ -6,7 +6,7 @@ import os
 TOKEN = os.getenv("TOKEN")
 if not TOKEN:
     raise SystemExit("TOKEN environment variable is not set")
-
+TARGET_CHANNEL_ID = None
 
 intents = discord.Intents.default()
 intents.message_content = True
