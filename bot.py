@@ -3,15 +3,21 @@ from discord import app_commands
 from discord.ext import commands
 import os
 
-# VORHEM (Zeile 6):
-TOKEN = os.getenv("TOKEN")
+# ============================================
+# HIER DEINEN TOKEN EINTRAGEN (zum Testen)
+# ============================================
+TOKEN = "DEIN_BOT_TOKEN_HIER"  # ← Ersetze das mit deinem echten Token!
 
-# JETZT (mit deinem echten Token):
-TOKEN = "DEIN_ECHTER_BOT_TOKEN_HIER"
+# ODER wenn du Railway Variables nutzt:
+# TOKEN = os.getenv("TOKEN")
+
+# ============================================
+
 TARGET_CHANNEL_ID = None
 
 intents = discord.Intents.default()
 intents.message_content = True
+
 bot = commands.Bot(command_prefix="!", intents=intents)
 
 @bot.event
@@ -21,7 +27,7 @@ async def on_ready():
         synced = await bot.tree.sync()
         print(f"✅ {len(synced)} Slash Commands synchronisiert")
     except Exception as e:
-        print(f"Fehler: {e}")
+        print(f"Fehler beim Sync: {e}")
 
 @bot.tree.command(name="test", description="Test ob Bot funktioniert")
 async def test(interaction: discord.Interaction):
@@ -31,7 +37,7 @@ async def test(interaction: discord.Interaction):
 async def status(interaction: discord.Interaction):
     if TARGET_CHANNEL_ID:
         channel = bot.get_channel(TARGET_CHANNEL_ID)
-        status_text = f"{channel.mention}" if channel else "Unbekannt"
+        status_text = f"<#{TARGET_CHANNEL_ID}>" if channel else "Unbekannt"
     else:
         status_text = "Nicht gesetzt (nutze /setkanal)"
     await interaction.response.send_message(
