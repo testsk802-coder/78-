@@ -7,7 +7,7 @@ import os
 # TOKEN - HIER EINTRAGEN
 # ============================================
 # Option A: Direkt im Code (für Testing)
-TOKEN = "HIER_DEIN_TOKEN_EINTRAGEN"
+TOKEN = "MTU4NDI3MTczNDMwMTc5NDMzNw.GxO-bz.XWgAgQNOtIDYrYo6uUpH2USxklFaASdB8pSKRk"
 
 # Option B: Aus Railway Variable (für Produktion)
 # TOKEN = os.getenv("TOKEN")
