@@ -3,8 +3,11 @@ from discord import app_commands
 from discord.ext import commands
 import os
 
+# VORHEM (Zeile 6):
 TOKEN = os.getenv("TOKEN")
 
+# JETZT (mit deinem echten Token):
+TOKEN = "DEIN_ECHTER_BOT_TOKEN_HIER"
 TARGET_CHANNEL_ID = None
 
 intents = discord.Intents.default()
